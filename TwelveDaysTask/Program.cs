@@ -92,7 +92,7 @@ namespace TwelveDaysTask
                 }
                 CorrectIteration += 1;
             }
-            Console.WriteLine(points);
+            Console.WriteLine("Your final point score was " + points + "points.");
             //For a given input n, output the gift given on that day
             //For a given input n, output all the gifts for a given day
             //E.g.
