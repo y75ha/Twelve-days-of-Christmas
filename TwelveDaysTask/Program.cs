@@ -1,5 +1,7 @@
 ﻿
 
+using System.Runtime.CompilerServices;
+
 namespace TwelveDaysTask
 {
     internal class Program
@@ -20,17 +22,39 @@ namespace TwelveDaysTask
             }
             Console.Write(".");
             day = 1;
-            dayIteration = 1;
-            while (day != 12)
+            dayIteration = day;
+            string part = "th";
+            while (day != 13)
             {
-                Console.WriteLine($"On the {day}rd day of Christmas my true love sent to me {day} {gifts[day - 1]}");
-                while (dayIteration != 12)
+                if (day == 1)
                 {
-                    Console.Write(gifts[dayIteration - 1] + ", ");
-                    Console.WriteLine(" ");
-                    dayIteration += 1;
+                    part = "st";
                 }
-
+                if (day == 2)
+                {
+                    part = "nd";
+                }
+                if (day == 3)
+                {
+                    part = "rd";
+                }
+                if (day != 1 || day != 2 || day != 3)
+                {
+                    part = "th";
+                }
+                Console.WriteLine($"On the {day}" + part + " " + $"day of Christmas my true love sent to me {day} {gifts[day - 1]}");
+                Console.Write(" ");
+                while (dayIteration != 1)
+                {
+                    Console.Write(dayIteration + " " + gifts[dayIteration - 1] + ", ");
+                    Console.WriteLine(" ");
+                    dayIteration -= 1;
+                }
+                if (day != 1)
+                {
+                    Console.WriteLine("And a partridge in a pear tree.");
+                }
+                dayIteration = day;
                 day += 1;
             }
 
